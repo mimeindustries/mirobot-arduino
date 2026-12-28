@@ -18,13 +18,13 @@ the browser UI (built-in drag and drop UI, Blockly, JavaScript, Python, Snap!, P
 - **Arduino IDE 2.x**
 - **ESP8266 board package 3.x**: in Boards Manager, install "esp8266 by ESP8266 Community".
 - **Libraries** (install with Library Manager):
-  - **Marceau** 1.0.0 or later ([mimeindustries/marceau](https://github.com/mimeindustries/marceau)), the
-    version that uses LittleFS
+  - **Marceau** 1.2.0 or later ([mimeindustries/marceau](https://github.com/mimeindustries/marceau))
   - **ESP Async WebServer** by ESP32Async (3.6.0 or later)
   - **ESP Async TCP** by ESP32Async (2.0.0 or later). Don't use the older `me-no-dev` version.
   - **Async TCP** by ESP32Async. Marceau lists it as a dependency; it is only used on ESP32.
 
-The AVR firmware (`firmware-v1`, `firmware-v2`) needs the older Marceau from before 1.0.0, which still supports AVR.
+Library Manager offers to install these with Mirobot. The v1 and v2 firmware (`firmware-v1`, `firmware-v2`) only uses
+Marceau, also 1.2.0 or later. Versions 1.0.0 to 1.1.0 don't support those boards.
 
 ### Setup
 
@@ -73,7 +73,8 @@ Mirobot reports `3.1.2` as its version. The apps check it and only offer what th
 - **Drawings** can be saved on the robot (`/drawings`), and browsers can keep the pages which are built into the sketch.
 
 v1 and v2 (`firmware-v1`, `firmware-v2`) get the movement fixes. They don't have enough memory for the new commands,
-the speed setting or saved drawings. They also compile again.
+the speed setting or saved drawings. They also compile again, and the sketches turn serial on before `begin()`: they
+did it afterwards, so the robot never answered. If you have your own copy of either sketch, swap those two lines.
 
 ### Tests
 
@@ -83,7 +84,7 @@ runs the firmware against a simulated robot on your computer. It needs `g++`.
 
 ### Changes for ESP8266 core 3.x (2026)
 
-- **Marceau 1.0.0.** Web server and TCP now come from the ESP32Async libraries, and the UI lives on LittleFS
+- **Marceau 1.0.0 or later.** Web server and TCP now come from the ESP32Async libraries, and the UI lives on LittleFS
   instead of SPIFFS.
 - **Discovery rewritten.** It used `espconn.h` from the legacy SDK, which clashes with lwIP2 in core 3.x. It now
   uses ESPAsyncTCP's `AsyncClient` and stays non-blocking.
